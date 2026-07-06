@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Love Model v0.6</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #05070f;
+            color: #e2e8f0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+        .ai-container {
+            width: 100%;
+            max-width: 480px;
+            background: #0a0d16;
+            border: 2px solid #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4), inset 0 0 10px rgba(0, 242, 255, 0.2);
+            border-radius: 8px;
+            padding: 24px;
+        }
+        h1 { 
+            font-size: 18px; 
+            color: #00f2ff; 
+            margin: 0 0 5px 0; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+            text-shadow: 0 0 8px rgba(0, 242, 255, 0.6);
+        }
+        .version { 
+            font-size: 11px; 
+            background: rgba(0, 242, 255, 0.1); 
+            color: #00f2ff; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            border: 1px solid #00f2ff;
+        }
+        .subtitle { color: #64748b; font-size: 12px; margin: 0 0 20px 0; }
+        .setting-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; font-size: 12px; color: #00f2ff; margin-bottom: 5px; font-weight: bold; }
+        select {
+            width: 100%;
+            padding: 10px;
+            background: #020408;
+            border: 1px solid #00f2ff;
+            color: #e2e8f0;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        button {
+            width: 100%;
+            background: #00f2ff;
+            color: #05070f;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+        button:hover { 
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.7);
+            background: #ffffff;
+        }
+        #ai-response {
+            margin-top: 20px;
+            padding: 15px;
+            background: #020408;
+            border: 1px solid #00f2ff;
+            border-radius: 4px;
+            display: none;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: left;
+            white-space: pre-line;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ai-container">
+        <h1>Model: Love_LLM <span class="version">v0.6-stable</span></h1>
+        <p class="subtitle">// Ajusta los hiperparámetros del modelo para generar tu mensaje.</p>
+
+        <div class="setting-group">
+            <label>> PROMPT / INSTRUCCIÓN</label>
+            <select id="prompt">
+                <option value="romantic">Generar balance de los primeros 6 meses juntos 🤍</option>
+                <option value="geek">Explicar nuestro amor usando analogías de código e IA</option>
+            </select>
+        </div>
+
+        <div class="setting-group">
+            <label>> TEMPERATURE (Creatividad)</label>
+            <select id="temperature">
+                <option value="1">1.0 (Amor Máximo / Cursi)</option>
+                <option value="0">0.1 (Directo y al grano)</option>
+            </select>
+        </div>
+
+        <button onclick="generateResponse()">[ RUN INFERENCE ]</button>
+
+        <div id="ai-response"></div>
+    </div>
+
+    <script>
+        function generateResponse() {
+            const prompt = document.getElementById('prompt').value;
+            const temp = document.getElementById('temperature').value;
+            const responseBox = document.getElementById('ai-response');
+            
+            responseBox.style.display = 'block';
+            responseBox.innerHTML = "<span style='color: #00f2ff;'>✨ [LOADING] Running inference...</span>";
+
+            setTimeout(() => {
+                let mensaje = "";
+
+                if (temp === "0") {
+                    mensaje = "<b style='color: #00f2ff;'>🤖 [SYSTEM RESPONSE - TEMP 0.1]:</b>\n\nError 404: Distancia no encontrada en los sentimientos. Archivo '6_meses_juntos.exe' ejecutado con éxito. Resumen: Te amo demasiado, eres el mejor novio del mundo y la distancia no nos frena. Fin del reporte.";
+                } else {
+                    if (prompt === "romantic") {
+                        mensaje = "<b style='color: #00f2ff;'>✨ [OUTPUT SELECCIONADO]:</b>\n\nFeliz 6 meses, mi amor. 🤍\nNo puedo creer que ya hayan pasado seis meses desde que empezamos este camino juntos. Si me hubieran dicho hace un tiempo que iba a encontrar a alguien como tú, probablemente no lo habría creído. Y ahora no imagino estos meses sin ti.\n\nGracias por ser la persona tan linda que eres. Gracias por ser tan tierno, tan gracioso, tan atento y por tener esa forma de hacer que incluso los días normales se sientan especiales. Hay tantas cosas de ti que admiro y que hacen que cada día te quiera un poquito más.\n\nMe encanta hacerte pequeños detalles, escribirte, enviarte cosas o simplemente buscar cualquier excuse para verte sonreír. No sabes lo feliz que me hace cuando sonríes, porque tienes una sonrisa preciosa y saber que, aunque sea un poquito, yo puedo ser la razón de ella, me llena el corazón.\n\nContigo aprendí que el amor también está en las cosas más simples: en una conversación, en una risa, en un \"¿cómo estás?\", en los momentos que compartimos y en la tranquilidad que siento cuando estoy contigo. Eres alguien con quien puedo ser yo misma, y eso vale muchísimo para mí.\n\nGracias por quererme, por cuidarme y por formar parte de mi vida. Espero que nunca olvides lo especial que eres para mí. Espero que sigamos creando más momentos juntos.\n\nTe amo con todo mi corazón, mi amor. Feliz 6 meses. Gracias por hacerme tan feliz. 🤍";
+                    } else if (prompt === "geek") {
+                        mensaje = "<b style='color: #00f2ff;'>✨ [OUTPUT SELECCIONADO]:</b>\n\nSi nuestra relación fuera una IA, creo que sería mi proyecto favorito. 🤍 Estos 6 meses han sido los más bonitos porque los he vivido contigo. Gracias por estar siempre para mí, por apoyarme incluso a la distancia, por hacerme reír y por ser mi persona favorita. Espero que este \"proyecto\" siga creciendo por muchísimo tiempo más. Feliz 6 meses, mi programador favorito.";
+                    }
+                }
+
+                responseBox.innerHTML = mensaje;
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
